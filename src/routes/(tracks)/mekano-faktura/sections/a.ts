@@ -14,7 +14,7 @@ export const a: SectionHandler<Tracks, SectionName, Plan> = ({ s, sched, plan, r
     sched.seq(Math.min(s.start + rng.pick([16,32]), s.end), "clicks", "a");
 
     // one crossfade over the entire track, scheduled once, from the first section
-    sched.crossFade(plan.crossFade.from, plan.crossFade.to, trackStart, trackLength);
+    sched.crossFade(plan.crossFade.from, plan.crossFade.to, plan.structure);
 
 
     sched.isolator(s.start, 0, [0, -0.4, -0.6]);

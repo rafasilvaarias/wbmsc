@@ -5,7 +5,7 @@ import { type Plan } from "../plan";
 export const gamelan2 = defineTrack({
   schema,
   gain: 1,
-  pan: 0,
+  pan: null,
   eq: null,
   reverb: 0.5,
   seq: { off: 0, a:1 }, // metaSequence indices

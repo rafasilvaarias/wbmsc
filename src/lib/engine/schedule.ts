@@ -84,28 +84,30 @@ export class Schedule<T extends TracksMap> {
   crossFade(
     from: TrackName<T>,
     to: TrackName<T>,
-    start: number,
-    beats: number,
-    { toSeq, stepBeats = 2 }: { toSeq?: number | string; stepBeats?: number } = {},
+    sections: readonly { start: number; end: number }[],
+    { toSeq }: { toSeq?: number | string } = {},
   ) {
+    if (sections.length === 0) return this;
+
     const gFrom = this.def(from).gain;
     const gTo = this.def(to).gain;
+    const start = sections[0].start;
+    const end = sections[sections.length - 1].end;
 
     this.param(start, from, 'gain', gFrom);
     this.param(start, to, 'gain', 0);
     if (toSeq !== undefined) this.seq(start, to as any, toSeq as any);
 
-    for (let done = 0; done < beats; done += stepBeats) {
-      const len = Math.min(stepBeats, beats - done);
-      const t = (done + len) / beats; // where this segment ends, 0..1
-      const at = start + done;
-      this.param(at, from, 'gain', gFrom * Math.cos((t * Math.PI) / 2), len);
-      this.param(at, to, 'gain', gTo * Math.sin((t * Math.PI) / 2), len);
+    for (const s of sections) {
+      const t = (s.end - start) / (end - start); // overall progress at the end of this section, 0..1
+      const len = s.end - s.start;
+      this.param(s.start, from, 'gain', gFrom * Math.cos((t * Math.PI) / 2), len);
+      this.param(s.start, to, 'gain', gTo * Math.sin((t * Math.PI) / 2), len);
     }
 
     // same cleanup as fadeOut
-    this.seq(start + beats, from as any, 0 as any);
-    this.param(start + beats, from, 'gain', gFrom);
+    this.seq(end, from as any, 0 as any);
+    this.param(end, from, 'gain', gFrom);
     return this;
   }
 

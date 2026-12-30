@@ -7,7 +7,7 @@ const KEY = "playlist";
 export const PIECES = [
   "/something-to-say",
   "/limbs",
-  "/mekano-faktura",
+  "/mechano-faktura",
   "/persons",
 ];
 

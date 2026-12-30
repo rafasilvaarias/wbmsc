@@ -5,7 +5,7 @@ import { sections } from "./sections";
 import visualizer from "./visualizer.svelte";
 
 export const piece = definePiece({
-  name: "Mekano-Faktura",
+  name: "Mechano-Faktura",
   bpm: 93,
   subdivision: 1,
   tracks,

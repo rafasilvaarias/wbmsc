@@ -124,6 +124,7 @@ export class Player<T extends TracksMap> {
     //console.log("tick", this.beat + 1, (t - Tone.now()).toFixed(3));
 
     const b = ++this.beat;
+    (window as any).__beat = b;
     const first = b === this.resumeBeat; // first tick after play()
     this.time = t;
 

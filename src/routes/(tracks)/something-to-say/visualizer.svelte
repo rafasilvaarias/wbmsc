@@ -90,8 +90,7 @@
   }
 
   function onMessage(message: VisualMessage) {
-    console.log("visual message:", message);
-    // a hit can carry several messages separated by spaces, e.g. "xk k0.93"
+        // a hit can carry several messages separated by spaces, e.g. "xk k0.93"
     for (const token of message.info.trim().split(/\s+/)) handle(token);
   }
 

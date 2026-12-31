@@ -215,6 +215,9 @@
 
       const gain = resolveRange(sample.gain, sample.gainMin, sample.gainMax) ?? 1;
       const sampleOffset = (resolveRange(sample.offset, sample.offsetMin, sample.offsetMax) ?? 0) * beatDuration;
+      
+      (window as any).__log?.push([(window as any).__beat, sampleSchema.samples[sample.sample],
+        +(startTime - at).toFixed(3), +sampleOffset.toFixed(3), +dur.toFixed(3), +gain.toFixed(3)].join());
 
       player.start(startTime, sampleOffset, dur);
       if (monitor) Draw.schedule(() => onBeat(), startTime);

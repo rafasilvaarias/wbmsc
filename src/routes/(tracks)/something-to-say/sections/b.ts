@@ -1,7 +1,6 @@
 import { BAR, type SectionHandler } from "$lib/engine";
 import type { Tracks } from "../tracks";
 import type { Plan, SectionName } from "../plan";
-import { start } from "tone";
 
 //minimalist
 export const b: SectionHandler<Tracks, SectionName, Plan> = ({ s, rng, sched }) => {

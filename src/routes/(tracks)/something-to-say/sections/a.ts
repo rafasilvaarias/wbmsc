@@ -9,7 +9,6 @@ export const a: SectionHandler<Tracks, SectionName, Plan> = ({ s, sched, plan, r
     sched.seq(s.start + section.start, "kick", sectionName);
     sched.seq(s.start + section.start, "snare", sectionName);
     sched.seq(s.start + section.start, "hiHat", sectionName);
-    console.log(`Scheduled section ${sectionName} at ${s.start + section.start}`);
 
     if (section.name == "transition") {
       for (let i = s.start + section.start; i < s.start + section.end; i++) {
